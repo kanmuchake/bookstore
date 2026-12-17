@@ -109,8 +109,8 @@ function createtable(arr) {
     bookContainer.innerHTML = result
 
 }
-
-createtable(bookArr)
+createtable(bookingArr)
+//create function
 
 function onAdd(ele) {
 
@@ -133,7 +133,7 @@ function onAdd(ele) {
 
     bookForm.reset()
 
-    localStorage.setItem("bookArr", JSON.stringify(bookArr))
+    localStorage.setItem("bookArr", JSON.stringify(bookingArr))
 
     createtable(bookArr)
 
