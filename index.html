@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Haven - Bookstore Management</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="d-flex justify-content-between align-items-center px-5 py-3">
+
+        <div class="logo fs-3 fw-bold">
+            📚 <span>Book</span> Haven
+        </div>
+
+        <nav>
+            <a href="#" class="text-white text-decoration-none mx-2">Home</a>
+            <a href="#categories" class="text-white text-decoration-none mx-2">Categories</a>
+            <a href="#books" class="text-white text-decoration-none mx-2">Books</a>
+            <a href="#manage" class="text-white text-decoration-none mx-2">Manage Books</a>
+        </nav>
+
+        <button class="btn btn-warning">
+            Explore Books
+        </button>
+
+    </header>
+
+    <section class="container-fluid py-5">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6 px-5">
+
+                <p class="tagline fw-bold">
+                    DISCOVER YOUR NEXT GREAT READ
+                </p>
+
+                <h1 class="display-4 fw-bold">
+                    A World Of Books <br>
+                    Waiting For <br>
+                    <span>You.</span>
+                </h1>
+
+                <p class="my-4">
+                    Explore a wonderful collection of books.
+                    Find your favorite stories, knowledge and inspiration
+                    all in one place.
+                </p>
+
+                <a href="#books" class="btn btn-warning">
+                    Explore Books →
+                </a>
+
+            </div>
+
+            <div class="col-md-6 text-center">
+
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000"
+                    class="img-fluid rounded w-75"
+                    alt="Bookstore">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="container py-5 text-center" id="categories">
+
+        <h2 class="fw-bold">Explore Book Categories</h2>
+
+        <p>Find the perfect book for every interest!</p>
+
+        <div class="row mt-4 g-3">
+
+            <div class="col-md">
+                <div class="card p-4 shadow-sm">
+                    <h1>📖</h1>
+                    <h5>Fiction</h5>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card p-4 shadow-sm">
+                    <h1>🔬</h1>
+                    <h5>Science</h5>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card p-4 shadow-sm">
+                    <h1>🏛️</h1>
+                    <h5>History</h5>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card p-4 shadow-sm">
+                    <h1>💻</h1>
+                    <h5>Technology</h5>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card p-4 shadow-sm">
+                    <h1>👤</h1>
+                    <h5>Biography</h5>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="container-fluid py-5 manage-section" id="manage">
+
+        <div class="container">
+
+            <h2 class="text-center fw-bold mb-4">
+                Manage Your Books 📚
+            </h2>
+
+            <form id="bookForm" class="row g-3">
+
+                <div class="col-md-6">
+                    <input type="text" id="bookName"
+                        class="form-control"
+                        placeholder="Book Name">
+                </div>
+
+                <div class="col-md-6">
+                    <input type="text" id="bookAuthor"
+                        class="form-control"
+                        placeholder="Author Name">
+                </div>
+
+                <div class="col-md-6">
+                    <input type="number" id="bookPrice"
+                        class="form-control"
+                        placeholder="Book Price">
+                </div>
+
+                <div class="col-md-6">
+                    <input type="number" id="bookQuantity"
+                        class="form-control"
+                        placeholder="Book Quantity">
+                </div>
+
+                <div class="col-md-12">
+                    <select id="bookCategory" class="form-select">
+
+                        <option value="">Select Category</option>
+                        <option>Fiction</option>
+                        <option>Science</option>
+                        <option>History</option>
+                        <option>Technology</option>
+                        <option>Biography</option>
+
+                    </select>
+                </div>
+
+                <div class="col-12 text-center">
+
+                    <button type="submit" id="addBtn"
+                        class="btn btn-dark px-4">
+                        + Add Book
+                    </button>
+
+                    <button type="button" id="updateBtn"
+                        class="btn btn-warning px-4 d-none">
+                        Update Book
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <section class="container-fluid py-5" id="books">
+
+        <h2 class="text-center fw-bold mb-4">
+            Our Book Collection 📖
+        </h2>
+
+        <div class="container table-responsive">
+
+            <table class="table table-bordered table-hover text-center align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Book Name</th>
+                        <th>Author Name</th>
+                        <th>Book Price</th>
+                        <th>Quantity</th>
+                        <th>Category</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="bookContainer">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="text-center py-4">
+
+        <h2>📚 Book Haven</h2>
+
+        <p>Every Book Opens A New World!</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./assets/js/app.js"></script>
+
+</body>
+
+</html>
