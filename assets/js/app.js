@@ -6,11 +6,11 @@ const bookPriceControl = document.getElementById('bookPrice')
 const bookQuantityControl = document.getElementById('bookQuantity')
 const bookCategoryControl = document.getElementById('bookCategory')
 
-const Addbtn = document.getElementById('addBtn')
+const Addbtncontrol = document.getElementById('addBtn')
 const updatebtn = document.getElementById('updateBtn')
 
 const bookselection = document.getElementById('books')
-const bookContainer = document.getElementById('bookContainer')
+const bookcontainercontrol = document.getElementById('bookContainer')
 
 
 let bookArr = [
@@ -67,7 +67,7 @@ else {
 
 
 // Read
-function createtable(arr) {
+function createTable(arr) {
 
     let result = ''
 
@@ -110,38 +110,36 @@ function createtable(arr) {
 
 }
 
-createtable(bookArr)
-function onAdd(ele) {
+createTable(bookArr)
 
-    ele.preventDefault()
 
-    let Obj = {
+// Edit
+function onEdit(e) {
 
-        bookName: bookNameControl.value,
-        bookAuthor: bookAuthorControl.value,
-        bookPrice: bookPriceControl.value,
-        bookQuantity: bookQuantityControl.value,
-        bookCategory: bookCategoryControl.value,
-        bookId: crypto.randomUUID()
+    let EDIT_ID = e.getAttribute('data-id')
 
-    }
+    console.log(EDIT_ID)
 
-    console.log(Obj)
-
-    bookArr.push(Obj)
-
-    bookForm.reset()
-
-    localStorage.setItem("bookArr", JSON.stringify(bookArr))
-
-    createtable(bookArr)
-
-    Swal.fire({
-        title: "Book added successfully!!",
-        icon: "success",
-        timer: 3000
+    let Edit_Obj = bookArr.find(e => {
+        return e.bookId == EDIT_ID
     })
 
+    console.log(Edit_Obj)
+
+    bookNameControl.value = Edit_Obj.bookName
+    bookAuthorControl.value = Edit_Obj.bookAuthor
+    bookPriceControl.value = Edit_Obj.bookPrice
+    bookQuantityControl.value = Edit_Obj.bookQuantity
+    bookCategoryControl.value = Edit_Obj.bookCategory
+
+    Addbtn.classList.add('d-none')
+    updatebtn.classList.remove('d-none')
+
+    bookForm.setAttribute('edit-id', EDIT_ID)
+
 }
+
+
+
 
 bookForm.addEventListener('submit', onAdd)
