@@ -143,31 +143,6 @@ function onAdd(ele) {
     })
 }
 
-// Edit
-function onEdit(e) {
-
-    let EDIT_ID = e.getAttribute('data-id')
-
-    console.log(EDIT_ID)
-
-    let Edit_Obj = bookArr.find(e => {
-        return e.bookId == EDIT_ID
-    })
-
-    console.log(Edit_Obj)
-
-    bookNameControl.value = Edit_Obj.bookName
-    bookAuthorControl.value = Edit_Obj.bookAuthor
-    bookPriceControl.value = Edit_Obj.bookPrice
-    bookQuantityControl.value = Edit_Obj.bookQuantity
-    bookCategoryControl.value = Edit_Obj.bookCategory
-
-    Addbtn.classList.add('d-none')
-    updatebtn.classList.remove('d-none')
-
-    bookForm.setAttribute('edit-id', EDIT_ID)
-
-}
 
 
 
