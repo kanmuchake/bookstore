@@ -139,7 +139,50 @@ function onEdit(e) {
 
 }
 
+//Remove
+
+function onRemove(e){
+    let getConfirm = confirm('Are you sure?');
+
+    if(getConfirm){
+        let REMOVE_ID = e.getAttribute('data-id');
+        console.log(REMOVE_ID);
+
+        let removeIndex = bookArr.findIndex(b=>{
+            return b.bookId == REMOVE_ID;
+        });
+
+        bookArr.splice(removeIndex,1);
+
+        createTable(bookArr);
+        bookForm.reset()
+
+        Swal.fire({
+        title: "Do you want to remove item with ${REMOVE_ID}?",
+        showDenyButton: true,
+        showCancelButton: false,
+        confirmButtonText: "Remove",
+        denyButtonText: `Don't remove`
+      })
+    }
+    
+}
 
 
+function onAdd(eve){
+    eve.preventDefault();
+    let bookObj = {
+        bookId : Date.now(),
+        bookName : bookNameControl.value,
+        bookAuthor : bookAuthorControl.value,
+        bookPrice : bookPriceControl.value,
+        bookQuantity : bookQuantityControl.value,
+        bookCategory : bookCategoryControl.value
+    };
+    bookArr.push(bookObj);
+    createTable(bookArr);
+    bookForm.reset()
+
+}
 
 bookForm.addEventListener('submit', onAdd)
