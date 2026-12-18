@@ -10,7 +10,7 @@ const Addbtncontrol = document.getElementById('addBtn')
 const updatebtn = document.getElementById('updateBtn')
 
 const bookselection = document.getElementById('books')
-const bookcontainercontrol = document.getElementById('bookContainer')
+const bookcontainer = document.getElementById('bookContainer')
 
 
 let bookArr = [
@@ -106,51 +106,83 @@ function createTable(arr) {
         `
     })
 
-    bookContainer.innerHTML = result
+    bookcontainer.innerHTML= result
 
 }
 
 
-createtable(bookArr)
+createTable(bookArr)
 
 
-// Create
-function onAdd(ele) {
+    // Create
+    function onAdd(ele) {
 
-    ele.preventDefault()
+        ele.preventDefault()
 
-    let Obj = {
+        let Obj = {
 
-        bookName: bookNameControl.value,
-        bookAuthor: bookAuthorControl.value,
-        bookPrice: bookPriceControl.value,
-        bookQuantity: bookQuantityControl.value,
-        bookCategory: bookCategoryControl.value,
-        bookId: crypto.randomUUID()
+            bookName: bookNameControl.value,
+            bookAuthor: bookAuthorControl.value,
+            bookPrice: Number(bookPriceControl.value),
+            bookQuantity: bookQuantityControl.value,
+            bookCategory: Number(bookCategoryControl.value),
+            bookId: crypto.randomUUID()
+
+        }
+
+        console.log(Obj)
+
+        bookArr.push(Obj)
+
+        bookForm.reset()
+
+        localStorage.setItem("bookArr", JSON.stringify(bookArr))
+
+       createTable(bookArr)
+
+        Swal.fire({
+            title: "Book added successfully!!",
+            icon: "success",
+            timer: 3000
+        })
 
     }
 
-    console.log(Obj)
+   
 
-    bookArr.push(Obj)
+    //Remove
 
-    bookForm.reset()
+    function onRemove(e){
+        let getConfirm = confirm('Are you sure?');
 
-    localStorage.setItem("bookArr", JSON.stringify(bookArr))
+        if(getConfirm){
+            let REMOVE_ID = e.getAttribute('data-id');
+            console.log(REMOVE_ID);
 
-    createtable(bookArr)
+            let removeIndex = bookArr.findIndex(b=>{
+                return b.bookId == REMOVE_ID;
+            });
 
-    Swal.fire({
-        title: Book added successfully!!,
-        icon: "success",
-        timer: 3000
-    })
+            bookArr.splice(removeIndex,1);
 
-}
+               localStorage.setItem("bookArr", JSON.stringify(bookArr)) 
+
+            createTable(bookArr);
+            bookForm.reset()
+
+            Swal.fire({
+            title: `Do you want to remove item with sr.no ${REMOVE_ID}?`,
+            showDenyButton: true,
+            showCancelButton: false,
+            confirmButtonText: "Remove",
+            denyButtonText: `Don't remove`
+        })
+        }
+        
+    }
+
+ bookForm.addEventListener('submit', onAdd)
 
 
 
-
-
-
-bookForm.addEventListener('submit', onAdd)
+    
