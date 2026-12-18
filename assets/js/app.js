@@ -110,7 +110,43 @@ function createTable(arr) {
 
 }
 
-createTable(bookArr)
+
+createtable(bookArr)
+
+
+// Create
+function onAdd(ele) {
+
+    ele.preventDefault()
+
+    let Obj = {
+
+        bookName: bookNameControl.value,
+        bookAuthor: bookAuthorControl.value,
+        bookPrice: bookPriceControl.value,
+        bookQuantity: bookQuantityControl.value,
+        bookCategory: bookCategoryControl.value,
+        bookId: crypto.randomUUID()
+
+    }
+
+    console.log(Obj)
+
+    bookArr.push(Obj)
+
+    bookForm.reset()
+
+    localStorage.setItem("bookArr", JSON.stringify(bookArr))
+
+    createtable(bookArr)
+
+    Swal.fire({
+        title: Book added successfully!!,
+        icon: "success",
+        timer: 3000
+    })
+
+}
 
 
 
