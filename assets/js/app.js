@@ -110,32 +110,41 @@ function createTable(arr) {
 
 }
 
-createTable(bookArr)
+
+createtable(bookArr)
 
 
-// Edit
-function onEdit(e) {
+// Create
+function onAdd(ele) {
 
-    let EDIT_ID = e.getAttribute('data-id')
+    ele.preventDefault()
 
-    console.log(EDIT_ID)
+    let Obj = {
 
-    let Edit_Obj = bookArr.find(e => {
-        return e.bookId == EDIT_ID
+        bookName: bookNameControl.value,
+        bookAuthor: bookAuthorControl.value,
+        bookPrice: bookPriceControl.value,
+        bookQuantity: bookQuantityControl.value,
+        bookCategory: bookCategoryControl.value,
+        bookId: crypto.randomUUID()
+
+    }
+
+    console.log(Obj)
+
+    bookArr.push(Obj)
+
+    bookForm.reset()
+
+    localStorage.setItem("bookArr", JSON.stringify(bookArr))
+
+    createtable(bookArr)
+
+    Swal.fire({
+        title: Book added successfully!!,
+        icon: "success",
+        timer: 3000
     })
-
-    console.log(Edit_Obj)
-
-    bookNameControl.value = Edit_Obj.bookName
-    bookAuthorControl.value = Edit_Obj.bookAuthor
-    bookPriceControl.value = Edit_Obj.bookPrice
-    bookQuantityControl.value = Edit_Obj.bookQuantity
-    bookCategoryControl.value = Edit_Obj.bookCategory
-
-    Addbtn.classList.add('d-none')
-    updatebtn.classList.remove('d-none')
-
-    bookForm.setAttribute('edit-id', EDIT_ID)
 
 }
 
@@ -184,5 +193,7 @@ function onAdd(eve){
     bookForm.reset()
 
 }
+
+
 
 bookForm.addEventListener('submit', onAdd)
