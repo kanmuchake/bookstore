@@ -183,6 +183,70 @@ createTable(bookArr)
 
  bookForm.addEventListener('submit', onAdd)
 
+// Edit Functionality
+
+let editId;
+
+function onEdit(element) {
+
+    editId = element.getAttribute('data-id');
+
+    let getObj = bookArr.find(book => {
+        return book.bookId == editId;
+    });
+
+    if (!getObj) return;
+
+    bookNameControl.value = getObj.bookName;
+    bookAuthorControl.value = getObj.bookAuthor;
+    bookPriceControl.value = getObj.bookPrice;
+    bookQuantityControl.value = getObj.bookQuantity;
+    bookCategoryControl.value = getObj.bookCategory;
+
+    Addbtncontrol.classList.add("d-none");
+    updatebtn.classList.remove("d-none");
+}
 
 
-    
+// Update Functionality
+
+function onUpdate() {
+
+    let getIndex = bookArr.findIndex(book => {
+        return book.bookId == editId;
+    });
+
+    if (getIndex === -1) return;
+
+    let updateObj = {
+
+        bookId: editId,
+        bookName: bookNameControl.value.trim(),
+        bookAuthor: bookAuthorControl.value.trim(),
+        bookPrice: Number(bookPriceControl.value),
+        bookQuantity: Number(bookQuantityControl.value),
+        bookCategory: bookCategoryControl.value
+
+    };
+
+    bookArr[getIndex] = updateObj;
+
+    localStorage.setItem("bookArr", JSON.stringify(bookArr));
+
+    createTable(bookArr);
+
+    bookForm.reset();
+
+    Addbtncontrol.classList.remove("d-none");
+    updatebtn.classList.add("d-none");
+
+    editId = null;
+
+    Swal.fire({
+        title: "Book updated successfully!",
+        icon: "success",
+        timer: 3000
+    });
+}
+
+updatebtn.addEventListener('click', onUpdate);
