@@ -124,8 +124,8 @@ createTable(bookArr)
             bookName: bookNameControl.value,
             bookAuthor: bookAuthorControl.value,
             bookPrice: Number(bookPriceControl.value),
-            bookQuantity: bookQuantityControl.value,
-            bookCategory: Number(bookCategoryControl.value),
+            bookQuantity: Number(bookQuantityControl.value),
+            bookCategory: bookCategoryControl.value,
             bookId: crypto.randomUUID()
 
         }
@@ -170,13 +170,11 @@ createTable(bookArr)
             createTable(bookArr);
             bookForm.reset()
 
-            Swal.fire({
-            title: `Do you want to remove item with sr.no ${REMOVE_ID}?`,
-            showDenyButton: true,
-            showCancelButton: false,
-            confirmButtonText: "Remove",
-            denyButtonText: `Don't remove`
-        })
+          Swal.fire({
+                title: "Book deleted successfully!",
+                icon: "success",
+                timer: 2000
+            });
         }
         
     }
